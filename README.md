@@ -1,6 +1,6 @@
-[English](README.en.md)
+# <img width="32" height="32" alt="icon-32" src="https://github.com/user-attachments/assets/69bb3620-1cbb-4810-98cd-d3cb085fd408" /> Allegro Clean View (mod)
 
-# Allegro Clean View (mod) <img width="32" height="32" alt="icon-32" src="https://github.com/user-attachments/assets/69bb3620-1cbb-4810-98cd-d3cb085fd408" />
+[English](README.en.md)
 
 <img width="252" height="304" align="left" alt="zrzut menu" src="https://github.com/user-attachments/assets/46f5f20c-9c95-4c33-b67c-68bccfe9993d" />
 
