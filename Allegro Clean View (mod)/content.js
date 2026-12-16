@@ -845,12 +845,14 @@ function removeAds(sectionSettings) {
     // Szukana oferta jest nieaktualna (tylko zakończona oferta): karuzela u góry
     // (Container carousel reco ended) i jej drugi egzemplarz na dole (Container
     // carousel_reco_ended, także wariant -placeholder). Ukrywa wyłącznie CSS.
-    // Polecane produkty (karuzela z zakładkami, box tabs_bpg_novelty_container):
+    // Polecane produkty (karuzela z zakładkami, kontener tabs_*bpg*container - Allegro zmienia nazwę
+    // przy eksperymentach: tabs_bpg_novelty_container, tabs_campaign_bpg_container,
+    // tabs_campaign_bpg_novelty_container):
     // ukrywa wyłącznie CSS, tu tylko wykrycie elementu na stronie.
     if (sections.disableGalleryHover && window.__acvGalleryHoverDisabled) {
         applied.add('disableGalleryHover');
     }
-    if (sections.recommendedProducts && document.querySelector('div[data-box-name="tabs_bpg_novelty_container"], div[data-box-name="tabs_campaign_bpg_container"]')) {
+    if (sections.recommendedProducts && document.querySelector('div[data-box-name^="tabs_"][data-box-name*="bpg"][data-box-name$="container"]')) {
         applied.add('recommendedProducts');
     }
     if (sections.endedOfferReco && document.querySelector('div[data-box-name="Container carousel reco ended"], div[data-box-name^="Container carousel_reco_ended"]')) {

@@ -35,6 +35,18 @@ html.acv-hide-misc-reviews-filter div[data-testid="featuresFilter"] {
     display: none !important;
 }
 
+/* "Dodaj do przesyłki" (klucz precartOffers): lista ofert w oknie "Przedmiot dodany
+   do koszyka" (np. po dodaniu z poziomu strony użytkownika/sprzedawcy). Kontener
+   precart-layer-recommendations-offers-container (1 raz na stronie) obejmuje tylko
+   siatkę ofert; nagłówek "Dodaj do tej samej przesyłki", "Darmowa dostawa" i pasek
+   postępu (allegro.cart.benefitProgressBar) są poza nim i zostają. Okno ładuje się
+   dynamicznie; tylko CSS. Działa na każdej stronie allegro.pl, więc na stronach z
+   własną opcją (Kategorie i wyszukiwanie, Oferty produktu, Strona produktu) ta
+   opcja ukrywa to samo niezależnie od tamtych. */
+html.acv-hide-misc-precart-offers div[data-box-name="precart-layer-recommendations-offers-container"] {
+    display: none !important;
+}
+
 /* "Polecane w porównaniu" (klucz comparisonRecommended): kafelki produktów
    oznaczone "Polecane" (zdjęcie, nazwa, cena, ocena, przycisk "Porównaj") w
    nagłówku tabeli porównywarki (allegro.pl/porownanie); jest ich 1 lub 2.

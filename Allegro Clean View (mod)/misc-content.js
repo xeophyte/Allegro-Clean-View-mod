@@ -6,6 +6,7 @@ const DEFAULT_MISC_SECTIONS = {
     sellerOtherProducts: true,
     reviewsFilter: true,
     comparisonRecommended: true,
+    precartOffers: true,
     allegroAssistant: true,
     footerLinks: true,
     footerColumns: true,
@@ -22,6 +23,7 @@ const ACV_MISC_CSS_CLASSES = {
     sellerOtherProducts: "acv-hide-misc-seller-other-products",
     reviewsFilter: "acv-hide-misc-reviews-filter",
     comparisonRecommended: "acv-hide-misc-comparison-recommended",
+    precartOffers: "acv-hide-misc-precart-offers",
     allegroAssistant: "acv-hide-misc-allegro-assistant",
     footerLinks: "acv-hide-misc-footer-links",
     footerColumns: "acv-hide-misc-footer-columns",
@@ -47,6 +49,10 @@ const MISC_REVIEWS_FILTER_SELECTOR = 'div[data-testid="featuresFilter"]';
 // porównywarki (allegro.pl/porownanie). Rozpoznawane po przycisku "Porównaj"
 // (addToComparison) - ma go tylko kafelek polecany, nie porównywany produkt.
 // Wariant z separatorem ma ten sam kod co bez (separator to klasy na tym <th>).
+// "Dodaj do przesyłki" w oknie "Przedmiot dodany do koszyka" (np. ze strony
+// użytkownika/sprzedawcy): sama lista ofert; nagłówek i pasek postępu zostają.
+const MISC_PRECART_OFFERS_SELECTOR = 'div[data-box-name="precart-layer-recommendations-offers-container"]';
+
 const MISC_COMPARISON_RECOMMENDED_SELECTOR = 'th:has(button[data-analytics-interaction-label="addToComparison"])';
 
 // Proponowane w wyszukiwarce: karuzela kafelków (zdjęcie + fraza) na górze
@@ -124,7 +130,8 @@ function normalizeMiscSections(raw) {
 }
 
 // Domyślne sortowanie list. Wartości ?order= wspólne dla kategorii, wyszukiwania
-// (/kategoria/*, /listing*) i ofert produktu (/oferty-produktu/*); "m" (trafność)
+// (/kategoria/*, /listing*), ofert produktu (/oferty-produktu/*) i stron użytkownika/
+// sprzedawcy (/uzytkownik/*); "m" (trafność)
 // to domyślne sortowanie Allegro - adres wtedy NIE zawiera order.
 const ACV_SORT_VALUES = ["p", "pd", "d", "dd", "qd", "t", "n"];
 const ACV_LAST_LISTING_KEY = "acvLastListingKey";
@@ -138,7 +145,7 @@ let acvMiscSortValue = null;
 function acvApplyDefaultSort(sort) {
     try {
         const url = new URL(location.href);
-        const isList = /^\/(kategoria\/|listing|oferty-produktu\/)/.test(url.pathname);
+        const isList = /^\/(kategoria\/|listing|oferty-produktu\/|uzytkownik\/)/.test(url.pathname);
         if (!isList) {
             sessionStorage.removeItem(ACV_LAST_LISTING_KEY);
             return;
@@ -218,6 +225,9 @@ function reportMiscAppliedSections(sections) {
     if (sections.comparisonRecommended && document.querySelector(MISC_COMPARISON_RECOMMENDED_SELECTOR)) {
         applied.push("comparisonRecommended");
     }
+    if (sections.precartOffers && document.querySelector(MISC_PRECART_OFFERS_SELECTOR)) {
+        applied.push("precartOffers");
+    }
     if (sections.allegroAssistant && document.querySelector(MISC_ALLEGRO_ASSISTANT_SELECTOR)) {
         applied.push("allegroAssistant");
     }
@@ -286,7 +296,7 @@ function whenMiscPageLoaded() {
     const config = await getMiscConfig();
     acvApplyDefaultSort(config.sort);
     if (!config.enabled) {
-        _acvApplyMiscClasses({ searchSuggestions: false, sponsoredOffers: false, loginAd: false, allegroServices: false, sellerOtherProducts: false, reviewsFilter: false, comparisonRecommended: false, allegroAssistant: false, footerLinks: false, footerColumns: false, footerAd: false, mainTopAd: false });
+        _acvApplyMiscClasses({ searchSuggestions: false, sponsoredOffers: false, loginAd: false, allegroServices: false, sellerOtherProducts: false, reviewsFilter: false, comparisonRecommended: false, precartOffers: false, allegroAssistant: false, footerLinks: false, footerColumns: false, footerAd: false, mainTopAd: false });
         return;
     }
     _acvApplyMiscClasses(config.sections);

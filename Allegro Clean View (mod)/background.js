@@ -96,6 +96,7 @@ const DEFAULT_SETTINGS = {
         sellerOtherProducts: true,
         reviewsFilter: true,
         comparisonRecommended: true,
+        precartOffers: true,
         allegroAssistant: true,
         footerLinks: true,
         footerColumns: true,

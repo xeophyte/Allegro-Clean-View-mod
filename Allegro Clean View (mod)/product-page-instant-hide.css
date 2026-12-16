@@ -237,11 +237,13 @@ html.acv-disable-gallery-zoom div[data-box-name="showoffer.gallery"]:not(:has(bu
    dlatego nie szukamy go po tekście). Najbardziej zewnętrzny kontener
    div[data-box-name="tabs_bpg_novelty_container"] (1 raz na stronie) obejmuje
    cały blok z marginesami, więc po ukryciu nie zostaje odstęp.
-   Allegro podmienia kontener w eksperymentach/kampaniach: wariant
+   Allegro często zmienia nazwę kontenera (tabs_bpg_novelty_container,
+   tabs_campaign_bpg_container, tabs_campaign_bpg_novelty_container), więc selektor
+   dopasowuje wzorzec nazwy tabs_*bpg*container (pasuje 1 box na stronie; boksy
+   "_lazy" i "_lazy_title" nie kończą się na "container"). Wariant
    "tabs_campaign_bpg_container" (tytuł tabs_campaign_bpg_title, zakładki
    soap_campaign_bpg_lazy) ma tę samą rolę i też występuje 1 raz na stronie. */
-html.acv-hide-recommended-products div[data-box-name="tabs_bpg_novelty_container"],
-html.acv-hide-recommended-products div[data-box-name="tabs_campaign_bpg_container"] {
+html.acv-hide-recommended-products div[data-box-name^="tabs_"][data-box-name*="bpg"][data-box-name$="container"] {
     display: none !important;
 }
 
